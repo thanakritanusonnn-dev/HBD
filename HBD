@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday เสี่ยมิก 🌊</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(180deg,#80e5ef,#19a8d0,#075985);
+ color:white;
+ min-height:100vh;
+ overflow-x:hidden;
+ text-align:center;
+}
+.container{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:30px 20px 100px;
+ position:relative;
+ z-index:2;
+}
+.tag{
+ background:#ffffff30;
+ border:1px solid #ffffff60;
+ border-radius:30px;
+ padding:8px 18px;
+ font-size:13px;
+ letter-spacing:2px;
+}
+h1{
+ font-size:clamp(38px,10vw,60px);
+ margin:22px 0 8px;
+ text-shadow:0 4px 15px #07598580;
+}
+.name{font-size:24px;letter-spacing:5px}
+.subtitle{margin-top:14px;font-size:15px;color:#e0fbff}
+.sea{font-size:65px;margin:25px 0 10px}
+button{
+ border:0;
+ border-radius:30px;
+ background:white;
+ color:#087da5;
+ padding:15px 30px;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:25px;
+ cursor:pointer;
+ box-shadow:0 5px 20px #07598550;
+}
+button:active{transform:scale(.95)}
+.letter{
+ display:none;
+ background:#ffffffed;
+ color:#17617b;
+ border-radius:22px;
+ padding:25px 20px;
+ max-width:420px;
+ width:100%;
+ margin-top:25px;
+ box-shadow:0 10px 30px #07598550;
+ animation:show .7s ease;
+}
+.letter h2{margin-bottom:18px;color:#087da5}
+.letter p{
+ line-height:1.9;
+ font-size:14px;
+ margin-bottom:6px;
+}
+.letter .end{margin-top:15px;font-weight:bold}
+.credit{
+ margin-top:35px;
+ font-size:12px;
+ letter-spacing:2px;
+ opacity:.8;
+}
+@keyframes show{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.bubble{
+ position:fixed;
+ bottom:-30px;
+ background:#ffffff55;
+ border-radius:50%;
+ animation:float linear infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh);opacity:0}
+}
+.wave{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:200%;
+ height:75px;
+ background:#ffffff30;
+ border-radius:45% 45% 0 0;
+ animation:wave 8s linear infinite;
+}
+.wave.two{
+ bottom:15px;
+ opacity:.4;
+ animation-duration:12s;
+}
+@keyframes wave{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+ <div class="tag">A SPECIAL DAY FOR YOU</div>
+
+ <div class="sea">🌊 🐬</div>
+
+ <h1>Happy Birthday</h1>
+ <div class="name">บักมิกตัวเเสบ</div>
+
+ <div class="subtitle">
+  Another year, another beautiful journey.
+  <br>ขอให้วันนี้เป็นวันที่พิเศษที่สุดนะ!
+ </div>
+
+ <button onclick="openLetter()" id="btn">
+  💌 อวยพรเสี่ยมิก
+ </button>
+
+ <div class="letter" id="letter">
+  <h2>To Mixz 💙</h2>
+
+  <p>สุขสันต์วันเกิดนะเสี่ยมิก 🎂🌊</p>
+  <p>ขอให้ปีนี้เป็นปีที่ดีและเต็มไปด้วยรอยยิ้ม</p>
+  <p>ขอให้เจอแต่เรื่องดีๆเหมือนคลื่นทะเลที่พัดพาความสุขเข้ามาหา</p>
+  <p>ไม่ว่าจะเจอเรื่องหนักแค่ไหนก็ขอให้ผ่านมันไปได้เสมอ</p>
+  <p>ขอให้สมหวังในทุกสิ่งที่ตั้งใจสุขภาพแข็งแรง</p>
+  <p>ขอให้มีความสุขมากๆและอย่าลืมหัวเราะเยอะๆ55</p>
+  <p>โตขึ้นอีกปีแล้วขอให้เก่งขึ้นแต่ความกวนตีนอย่าลดลง 555</p>
+  <p>ขอให้ทุกวันของเสี่ยมิกสวยงามเหมือนทะเลในวันที่ท้องฟ้าสดใส 💙</p>
+
+  <div class="end">With lots of wishes 🐚</div>
+ </div>
+
+ <div class="credit">
+  MADE WITH LOVE BY<br>
+  <b>THANAKRIT ANUSON</b>
+ </div>
+</div>
+
+<div class="wave"></div>
+<div class="wave two"></div>
+
+<script>
+function openLetter(){
+ const letter=document.getElementById('letter');
+ const btn=document.getElementById('btn');
+
+ if(letter.style.display==='block'){
+  letter.style.display='none';
+  btn.innerHTML='💌 เปิดอ่านดิเสี่ยมิก';
+ }else{
+  letter.style.display='block';
+  btn.innerHTML='💙 ปิดจดหมาย';
+ }
+}
+
+function createBubble(){
+ const b=document.createElement('div');
+ b.className='bubble';
+ const size=Math.random()*12+5;
+ b.style.width=size+'px';
+ b.style.height=size+'px';
+ b.style.left=Math.random()*100+'vw';
+ b.style.animationDuration=(Math.random()*5+5)+'s';
+ document.body.appendChild(b);
+ setTimeout(()=>b.remove(),11000);
+}
+setInterval(createBubble,400);
+</script>
+
+</body>
+</html>
+  <p>โตขึ้นอีกปีแล้วขอให้เก่งขึ้นแต่ความกวนตีนอย่าลดลง 555</p>
+  <p>ขอให้ทุกวันของเสี่ยมิกสวยงามเหมือนทะเลในวันที่ท้องฟ้าสดใส 💙</p>
+
+  <div class="end">With lots of wishes 🐚</div>
+ </div>
+
+ <div class="credit">
+  MADE WITH LOVE BY<br>
+  <b>THANAKRIT ANUSON</b>
+ </div>
+</div>
+
+<div class="wave"></div>
+<div class="wave two"></div>
+
+<script>
+function openLetter(){
+ const letter=document.getElementById('letter');
+ const btn=document.getElementById('btn');
+
+ if(letter.style.display==='block'){
+  letter.style.display='none';
+  btn.innerHTML='💌 เปิดอ่านดิเสี่ยมิก';
+ }else{
+  letter.style.display='block';
+  btn.innerHTML='💙 ปิดจดหมาย';
+ }
+}
+
+function createBubble(){
+ const b=document.createElement('div');
+ b.className='bubble';
+ const size=Math.random()*12+5;
+ b.style.width=size+'px';
+ b.style.height=size+'px';
+ b.style.left=Math.random()*100+'vw';
+ b.style.animationDuration=(Math.random()*5+5)+'s';
+ document.body.appendChild(b);
+ setTimeout(()=>b.remove(),11000);
+}
+setInterval(createBubble,400);
+</script>
+
+</body>
+</html>
